@@ -1,0 +1,89 @@
+/* CARD CONTAINER */
+.fc-card {
+  width: 320px;
+  max-width: 90vw;
+  min-width: 250px;   /* mobil uchun minimal kenglik */
+  height: 220px;
+  margin: 2rem auto;
+  cursor: pointer;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARD INNER */
+.fc-card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  text-align: center;
+  padding: 0 1rem;   /* matnni buzmaslik uchun */
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* FRONT & BACK */
+.fc-card-front,
+.fc-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* FRONT GRADIENT */
+.fc-card-front {
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+}
+
+/* BACK GRADIENT */
+.fc-card-back {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  transform: rotateY(180deg);
+}
+
+/* PLACEHOLDER */
+.fc-card-placeholder {
+  width: 320px;
+  max-width: 90vw;
+  min-width: 250px;
+  height: 220px;
+  margin: 2rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 1.2rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 480px) {
+  .fc-card {
+    width: 90vw;
+    height: 180px;
+  }
+  .fc-card-inner,
+  .fc-card-front,
+  .fc-card-back {
+    font-size: 1.3rem;  /* kichikroq font mobilga */
+    padding: 0 0.8rem;  /* matn buzilmasligi uchun */
+  }
+}
